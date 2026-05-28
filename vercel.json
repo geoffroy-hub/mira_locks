@@ -1,0 +1,27 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/rappels",
+      "schedule": "0 8 * * *"
+    },
+    {
+      "path": "/api/cron/newsletter",
+      "schedule": "0 9 * * *"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/sw.js",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" },
+        { "key": "Service-Worker-Allowed", "value": "/" }
+      ]
+    },
+    {
+      "source": "/api/cron/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "no-store" }
+      ]
+    }
+  ]
+}
