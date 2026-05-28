@@ -1,0 +1,238 @@
+@import "tailwindcss";
+
+/* ─── Variables CSS Miralocks ───────────────────────────────────────────────── */
+
+/* ── MODE CLAIR : #15173D · #982598 · #E491C9 · #F1E9E9 ── */
+:root {
+  /* Primaires */
+  --primaire:       #15173D;   /* bleu nuit profond  → fond navbar, headers */
+  --primaire-clair: #982598;   /* violet vif         → accents, hover       */
+  --accent:         #E491C9;   /* rose doux          → boutons, highlights  */
+  --accent-clair:   #F7D4EE;   /* rose très clair    → variante hover       */
+
+  /* Surfaces */
+  --blanc:          #F1E9E9;   /* fond principal (crème rosé)  */
+  --gris:           #E8DCDC;   /* fond sections alternées      */
+  --noir:           #15173D;   /* texte principal              */
+  --gris-fonce:     #5A4E6B;   /* texte secondaire             */
+
+  /* Héritage — mappés sur la nouvelle palette */
+  --vert:           #15173D;
+  --vert-clair:     #982598;
+  --or:             #982598;
+  --or-clair:       #E491C9;
+
+  /* Ombres */
+  --ombre:          0 4px 24px rgba(21, 23, 61, 0.14);
+  --ombre-lg:       0 12px 48px rgba(21, 23, 61, 0.22);
+
+  /* Misc */
+  --rayon:          12px;
+  --rayon-lg:       24px;
+  --transition:     0.25s cubic-bezier(0.4, 0, 0.2, 1);
+  --footer-bg:      #15173D;
+  --texte-titre:    #15173D;
+}
+
+/* ── MODE SOMBRE : #FF3E9B · #FF88BA · #3A8B95 · #66D0BC ── */
+[data-theme="dark"] {
+  /* Primaires */
+  --primaire:       #0d1f2d;   /* fond sombre profond           */
+  --primaire-clair: #3A8B95;   /* teal foncé → sections, cards  */
+  --accent:         #FF3E9B;   /* rose néon  → CTA, actif       */
+  --accent-clair:   #FF88BA;   /* rose clair → hover, sous-titre*/
+
+  /* Surfaces */
+  --blanc:          #0d1a26;   /* fond principal sombre         */
+  --gris:           #122030;   /* fond sections alternées       */
+  --noir:           #F0FAFF;   /* texte principal (très clair)  */
+  --gris-fonce:     #66D0BC;   /* texte secondaire (menthe)     */
+
+  /* Héritage */
+  --vert:           #0d1f2d;
+  --vert-clair:     #3A8B95;
+  --or:             #FF3E9B;
+  --or-clair:       #FF88BA;
+
+  /* Ombres */
+  --ombre:          0 4px 24px rgba(255, 62, 155, 0.12);
+  --ombre-lg:       0 12px 48px rgba(58, 139, 149, 0.25);
+
+  /* Misc */
+  --footer-bg:      #080f18;
+  --texte-titre:    #FF88BA;
+}
+
+/* ─── Reset & Base ─────────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; scroll-padding-top: 85px; overflow-x: hidden; }
+
+body {
+  font-family: 'Outfit', 'Inter', system-ui, sans-serif;
+  background: var(--blanc);
+  color: var(--noir);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+img, video { max-width: 100%; height: auto; display: block; }
+button, input, select, textarea { font: inherit; border: none; outline: transparent; background: transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* ─── Animations ────────────────────────────────────────────────────────────── */
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes shine { to { background-position: -200% center; } }
+@keyframes pulse-prestige {
+  0% { box-shadow: 0 0 0 0 rgba(201,168,76,0.7); transform: scale(1); }
+  70% { box-shadow: 0 0 0 10px rgba(201,168,76,0); transform: scale(1.1); }
+  100% { box-shadow: 0 0 0 0 rgba(201,168,76,0); transform: scale(1); }
+}
+@keyframes bounce {
+  0%, 100% { transform: translateX(-50%) translateY(0); }
+  50% { transform: translateX(-50%) translateY(8px); }
+}
+@keyframes pulse-wa {
+  0% { box-shadow: 0 0 0 0 rgba(37,211,102,0.4); }
+  70% { box-shadow: 0 0 0 15px rgba(37,211,102,0); }
+  100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); }
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── Skeleton ──────────────────────────────────────────────────────────────── */
+.skeleton {
+  background: linear-gradient(110deg, #ececec 8%, #f5f5f5 18%, #ececec 33%);
+  border-radius: var(--rayon);
+  background-size: 200% 100%;
+  animation: 1.5s shine linear infinite;
+}
+
+/* ─── Reveal animations ─────────────────────────────────────────────────────── */
+.fade-in { opacity: 0; transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.reveal-up { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.reveal-left { opacity: 0; transform: translateX(-40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.reveal-right { opacity: 0; transform: translateX(40px); transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1); }
+.fade-in.visible, .reveal-up.visible, .reveal-left.visible, .reveal-right.visible {
+  opacity: 1; transform: translate(0, 0);
+}
+
+/* ─── Boutons ───────────────────────────────────────────────────────────────── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 2rem;
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+  transition: transform var(--transition), box-shadow var(--transition), background var(--transition);
+  min-height: 44px;
+}
+.btn-or { background: var(--accent); color: var(--primaire); box-shadow: 0 4px 16px rgba(228,145,201,.35); }
+.btn-or:hover { background: var(--accent-clair); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(228,145,201,.5); }
+.btn-vert { background: var(--primaire); color: var(--accent); border: 2px solid var(--accent); }
+.btn-vert:hover { background: var(--primaire-clair); transform: translateY(-2px); }
+.btn-blanc { background: var(--blanc); color: var(--primaire); box-shadow: 0 4px 16px rgba(0,0,0,.12); }
+.btn-whatsapp { background: #25D366; color: #fff; }
+
+/* ─── WhatsApp float ─────────────────────────────────────────────────────────── */
+.whatsapp-float {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: #25D366;
+  color: #fff;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  box-shadow: 0 4px 16px rgba(37,211,102,.5);
+  z-index: 999;
+  transition: transform var(--transition), box-shadow var(--transition);
+  animation: pulse-wa 2.5s infinite;
+}
+.whatsapp-float:hover { transform: scale(1.1) translateY(-2px); }
+
+/* ─── Misc utilitaires ──────────────────────────────────────────────────────── */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.section { padding: 5rem 1.5rem; }
+.section-alt { background: var(--gris); }
+.container { max-width: 1200px; margin-inline: auto; }
+.section-header { text-align: center; margin-bottom: 3.5rem; }
+.section-header h2 { font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--texte-titre); margin-bottom: 0.75rem; }
+.divider { width: 60px; height: 3px; background: linear-gradient(90deg, var(--accent), var(--accent-clair)); border-radius: 999px; margin: 0.75rem auto; }
+
+/* ─── Cookie banner ─────────────────────────────────────────────────────────── */
+.cookie-banner {
+  position: fixed;
+  bottom: 1.25rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(200%);
+  width: calc(100% - 2rem);
+  max-width: 620px;
+  background: var(--primaire);
+  border: 1px solid rgba(228,145,201,.3);
+  border-radius: 999px;
+  padding: 0.55rem 0.55rem 0.55rem 1.25rem;
+  box-shadow: 0 8px 32px rgba(0,0,0,.3);
+  z-index: 8000;
+  display: flex;
+  gap: 0.6rem;
+  align-items: center;
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cookie-banner.visible { transform: translateX(-50%) translateY(0); }
+
+/* ─── Dark mode — overrides supplémentaires ────────────────────────────────── */
+[data-theme="dark"] input,
+[data-theme="dark"] select,
+[data-theme="dark"] textarea {
+  background: var(--gris) !important;
+  color: var(--noir) !important;
+  border-color: rgba(255, 62, 155, 0.25) !important;
+  color-scheme: dark;
+}
+
+[data-theme="dark"] input::placeholder,
+[data-theme="dark"] textarea::placeholder {
+  color: rgba(240, 250, 255, 0.35);
+}
+
+[data-theme="dark"] details {
+  background: var(--gris) !important;
+  border-color: rgba(255, 62, 155, 0.15) !important;
+}
+
+[data-theme="dark"] article {
+  background: var(--gris) !important;
+}
+
+[data-theme="dark"] .btn-or {
+  box-shadow: 0 4px 16px rgba(255, 62, 155, 0.3);
+}
+
+[data-theme="dark"] .btn-vert {
+  background: var(--primaire);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+[data-theme="dark"] .btn-vert:hover {
+  background: var(--primaire-clair);
+}
